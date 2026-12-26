@@ -1,0 +1,34 @@
+services:
+  mock-api:
+    build:
+      context: ./mock-server
+      dockerfile: Dockerfile
+    container_name: rider-h5-mock-api
+    environment:
+      WEBHOOK_HMAC_SECRET: ${WEBHOOK_HMAC_SECRET:-dev-contract-v1-hmac-secret-change-in-prod}
+      CONSENT_VERSION: ${CONSENT_VERSION:-v1.0}
+    ports:
+      - "${MOCK_API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  h5-web:
+    build:
+      context: ./h5
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    container_name: rider-h5-web
+    depends_on:
+      mock-api:
+        condition: service_healthy
+    ports:
+      - "${H5_WEB_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

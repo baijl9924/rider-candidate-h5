@@ -1,0 +1,26 @@
+# Dependencies & caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds & test artifacts
+h5/dist/
+h5/coverage/
+h5/playwright-report/
+h5/test-results/
+.vite/
+
+# Local env files
+.env
+.env.local
+h5/.env
+h5/.env.local
+
+# OS & editor
+.DS_Store
+*.swp
+*.log
+
+*.tsbuildinfo

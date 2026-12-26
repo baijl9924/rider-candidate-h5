@@ -1,0 +1,14 @@
+{
+  "miniprogramRoot": "dist-weapp/",
+  "projectname": "rider-candidate-miniprogram",
+  "description": "Taro 4 same-source WeChat Mini-Program build target for rider-candidate-h5",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram"
+}
